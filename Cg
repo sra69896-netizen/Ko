@@ -1,0 +1,27 @@
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local RunService = game:GetService("RunService")
+local VirtualUser = game:GetService("VirtualUser")
+
+local character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+
+hrp.CFrame = hrp.CFrame + Vector3.new(0, 30, 0)
+local skyY = hrp.Position.Y
+
+RunService.Stepped:Connect(function()
+    if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+        local currentHRP = LocalPlayer.Character.HumanoidRootPart
+        currentHRP.Velocity = Vector3.new(0, 0, 0)
+        currentHRP.CFrame = CFrame.new(currentHRP.Position.X, skyY, currentHRP.Position.Z) * (currentHRP.CFrame - currentHRP.CFrame.Position)
+    end
+end)
+
+task.spawn(function()
+    while task.wait(0.1) do
+        pcall(function()
+            VirtualUser:CaptureController()
+            VirtualUser:ClickButton1(Vector2.new(0, 0))
+        end)
+    end
+end)
